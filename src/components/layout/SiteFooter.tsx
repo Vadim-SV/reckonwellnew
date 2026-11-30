@@ -34,7 +34,10 @@ export function SiteFooter() {
             height={270}
             className="h-7 w-auto"
           />
-          <p className="mt-6 max-w-xs text-sm leading-relaxed">
+          <p className="mt-3 text-xs font-medium uppercase tracking-[0.18em] text-white/70">
+            Accounting &amp; Outsourced Finance Operations
+          </p>
+          <p className="mt-5 max-w-xs text-sm leading-relaxed">
             We look after the financial side of growing businesses. London-based, working with
             companies across the UK.
           </p>

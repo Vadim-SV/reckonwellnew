@@ -9,7 +9,7 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.reckonwell.com",
   tagline: "We look after the financial side of growing businesses.",
   description:
-    "London-based outsourced bookkeeping, accounting and financial operations for growing UK businesses — from bank reconciliations and credit control to monthly management accounts.",
+    "Accounting and outsourced finance support for growing UK businesses: bookkeeping, monthly reporting, cash flow, compliance and finance process improvement.",
   email: "vadim.s@reckonwell.com",
   phone: "020 3818 6205", // verified (displayed as 02038186205 on the live site)
   phoneHref: "tel:+442038186205",
