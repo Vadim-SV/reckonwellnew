@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/motion/Reveal";
@@ -7,12 +8,12 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { PageHero } from "@/components/sections/PageHero";
 import { serviceGroups, services } from "@/content/services";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Accounting & Financial Operations Services",
   description:
     "Finance outsourcing for SMEs: bookkeeping, accounts payable, credit control, management accounts, payroll, VAT and year-end — each with its own calculator.",
-  alternates: { canonical: "/services" },
-};
+  path: "/services",
+});
 
 
 export default function ServicesPage() {

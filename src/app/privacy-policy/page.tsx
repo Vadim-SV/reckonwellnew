@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { LegalPage, Section, SubHeading } from "@/components/sections/LegalPage";
 
 // Wording carried over unchanged from the original reckonwell.com privacy policy.
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
-  description: "Reckonwell Privacy Policy — how we collect, use, store, and share your information.",
-  alternates: { canonical: "/privacy-policy" },
-};
+  description:
+    "Reckonwell Privacy Policy — how we collect, use, store, and share your information.",
+  path: "/privacy-policy",
+});
 
 export default function PrivacyPolicyPage() {
   return (

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
 import { Container } from "@/components/ui/Container";
@@ -24,12 +25,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const ind = industryBySlug((await params).slug);
   if (!ind) return {};
-  return {
-    title: ind.metaTitle,
-    description: ind.metaDescription,
-    alternates: { canonical: `/industries/${ind.slug}` },
-    openGraph: { title: ind.metaTitle, description: ind.metaDescription, url: `/industries/${ind.slug}` },
-  };
+  return pageMetadata({ title: ind.metaTitle, description: ind.metaDescription, path: `/industries/${ind.slug}` });
 }
 
 export default async function IndustryPage({ params }: { params: Promise<{ slug: string }> }) {

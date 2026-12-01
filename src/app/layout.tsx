@@ -30,10 +30,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: site.locale,
     siteName: site.name,
-    url: "/",
   },
   twitter: { card: "summary_large_image" },
-  alternates: { canonical: "/" },
   // Pre-launch: keep the development build out of search engines.
   robots: process.env.VERCEL_ENV === "production" ? undefined : { index: false, follow: false },
 };

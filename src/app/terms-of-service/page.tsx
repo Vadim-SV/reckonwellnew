@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { LegalPage, Section } from "@/components/sections/LegalPage";
 
 // Wording carried over unchanged from the original reckonwell.com terms of service.
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms of Service",
-  description: "The terms of service that apply to Reckonwell Ltd's accounting, bookkeeping and financial operations services.",
-  alternates: { canonical: "/terms-of-service" },
-};
+  description:
+    "The terms of service that apply to Reckonwell Ltd's accounting, bookkeeping and financial operations services.",
+  path: "/terms-of-service",
+});
 
 export default function TermsPage() {
   return (

@@ -154,3 +154,7 @@ Ten items, nine open; payroll is resolved. See [`pricing-conflicts-report.md`](.
 | 12 | Preview test: contact form, Instant Quote (PDF), booking, partner form | Reckonwell | ☐ |
 | 13 | Point www.reckonwell.com at the new deployment (after approval) | Reckonwell | ☐ |
 | 14 | Submit the sitemap in Google Search Console; monitor 404s for 2–4 weeks | Reckonwell | ☐ |
+| 15 | Canonical domain: choose final domain; noindex `*.vercel.app` until cut-over (Stage 07 doc) | Reckonwell / dev | ☐ |
+| 16 | Approve testimonials, then set `TESTIMONIALS_APPROVED = true` | Reckonwell | ☐ |
+| 17 | Confirm formation wording (guidance vs incorporation / filing agent status) | Reckonwell | ☐ |
+| 18 | Approve partner programme terms (10%, "net monthly fee" definition, open questions) | Reckonwell | ☐ |
