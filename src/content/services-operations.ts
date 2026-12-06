@@ -145,7 +145,7 @@ export const operationsServices: Service[] = [
     eyebrow: "Management accounts services",
     title: "Know how the business is doing — every month.",
     lede: "Management accounts show you profit, cash and what's owed while there's still time to act. We prepare a clear monthly pack, explain what's changed and answer your questions.",
-    metaTitle: "Management Accounts Services",
+    metaTitle: "Management Accounts & Monthly Reporting Services",
     metaDescription:
       "Monthly management accounts for growing UK businesses: profit and loss, balance sheet, cash and key figures, with plain-English commentary.",
     tool: { kind: "scoping", key: "management-accounts" },

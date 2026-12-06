@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -26,18 +27,29 @@ import { FinanceWorkflow } from "@/components/illustrations/FinanceWorkflow";
 import { CalculatorSection } from "@/components/calculators/CalculatorSection";
 import { LinkCard } from "@/components/sections/Cards";
 import { FaqSection } from "@/components/sections/FaqSection";
+import { Testimonials } from "@/components/sections/Testimonials";
+import { SuperStartSection } from "@/components/sections/SuperStartSection";
+import { PartnerProgrammeSection } from "@/components/sections/PartnerProgrammeSection";
 import { industries } from "@/content/industries";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: { absolute: "Accounting & Outsourced Finance Support | Reckonwell" },
+export const metadata: Metadata = pageMetadata({
+  title: "Outsourced Finance & Accounting Services UK | Reckonwell",
   description:
-    "Accounting and outsourced finance support for growing UK businesses. We manage the financial workload so you can control costs and focus on your business.",
-  alternates: { canonical: "/" },
-};
+    "Flexible accounting and outsourced finance support for growing UK businesses. Bookkeeping, payroll, management reporting and cash flow support.",
+  path: "/",
+  absoluteTitle: true,
+});
 
 const SERVICES_HREF = "/services";
 const TALK_HREF = "/book";
+
+/** Conversion paths beyond "Let's talk", for the closing section. */
+const closingPaths = [
+  { who: "Starting a business", label: "Plan your business launch", href: "/startups" },
+  { who: "Accountants & advisers", label: "Become a partner", href: "/partners" },
+  { who: "Know what you need", label: "Get a quote", href: "/instant-quote" },
+];
 
 const pressures = [
   { icon: UserRound, text: "For some businesses, it's the director managing too much." },
@@ -260,6 +272,8 @@ export default function HomePage() {
       </Section>
 
       {/* Finance operations */}
+      <Testimonials />
+
       <Section>
         <Container>
           <Reveal className="max-w-3xl">
@@ -382,6 +396,10 @@ export default function HomePage() {
         intro="Choose the work you'd like covered. We'll show our indicative monthly fee next to the cost of employing people to do it."
       />
 
+      <SuperStartSection />
+
+      <PartnerProgrammeSection />
+
       {/* Industries */}
       <Section>
         <Container>
@@ -434,6 +452,20 @@ export default function HomePage() {
                 Let&apos;s talk <ArrowRight className="size-4" aria-hidden />
               </ButtonLink>
             </div>
+            <nav aria-label="Other ways to get started" className="mx-auto mt-10 grid max-w-2xl gap-3 border-t border-cream/15 pt-8 text-left sm:grid-cols-3">
+              {closingPaths.map((p) => (
+                <Link
+                  key={p.href}
+                  href={p.href}
+                  className="group flex min-h-11 flex-col rounded-card border border-cream/15 px-4 py-3 transition-colors hover:border-cream/50"
+                >
+                  <span className="text-xs uppercase tracking-[0.14em] text-cream/60">{p.who}</span>
+                  <span className="mt-1 inline-flex items-center gap-1 font-medium text-cream">
+                    {p.label} <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                  </span>
+                </Link>
+              ))}
+            </nav>
           </Reveal>
         </Container>
       </Section>

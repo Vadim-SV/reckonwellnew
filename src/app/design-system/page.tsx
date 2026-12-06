@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Section } from "@/components/ui/Section";
 import { TrustStrip } from "@/components/trust/TrustStrip";
+import { Testimonials } from "@/components/sections/Testimonials";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Design system",
-  robots: { index: false, follow: false },
-};
+  description: "Internal design system reference for the Reckonwell website.",
+  path: "/design-system",
+  noindex: true,
+});
 
 const swatches = [
   { name: "Navy", token: "navy", hex: "#12233f", note: "Primary · verified" },
@@ -93,6 +97,14 @@ export default function DesignSystemPage() {
           <TrustStrip />
         </Container>
       </Section>
+
+      {/* Preview only: how testimonials will look once the owner approves them (TESTIMONIALS_APPROVED). */}
+      <Section spacing="sm">
+        <Container>
+          <Eyebrow>Preview — testimonials once approved (not shown on the live site)</Eyebrow>
+        </Container>
+      </Section>
+      <Testimonials approved />
     </>
   );
 }

@@ -8,6 +8,7 @@ import { ServiceIllustration } from "@/components/illustrations";
 import { ScopingSection } from "@/components/scoping/ScopingSection";
 import { serviceBySlug, type Service } from "@/content/services";
 import { site } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 import { LinkCard } from "./Cards";
 import { CtaBand } from "./CtaBand";
 import { FaqSection } from "./FaqSection";
@@ -211,10 +212,5 @@ export function ServicePage({ service }: { service: Service }) {
 }
 
 export function serviceMetadata(service: Service) {
-  return {
-    title: service.metaTitle,
-    description: service.metaDescription,
-    alternates: { canonical: service.href },
-    openGraph: { title: service.metaTitle, description: service.metaDescription, url: service.href },
-  };
+  return pageMetadata({ title: service.metaTitle, description: service.metaDescription, path: service.href });
 }

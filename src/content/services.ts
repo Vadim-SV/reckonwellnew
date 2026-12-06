@@ -70,7 +70,7 @@ const coreServices: Service[] = [
     eyebrow: "Outsourced financial operations",
     title: "Your finance team, without the hiring.",
     lede: "When the finance workload outgrows the people you have, you don't have to recruit. We take on the bookkeeping, payables, receivables, payroll and monthly reporting, and work alongside anyone you already have.",
-    metaTitle: "Outsourced Finance Team for SMEs",
+    metaTitle: "Outsourced Finance Team & Finance Operations",
     metaDescription:
       "Extend your finance team without hiring. Reckonwell runs bookkeeping, accounts payable, credit control, payroll and management accounts for UK SMEs.",
     tool: { kind: "calculator", key: "finance-team" },
@@ -125,7 +125,7 @@ const coreServices: Service[] = [
     eyebrow: "Outsourced bookkeeping",
     title: "Books that are right, every month.",
     lede: "We code your transactions, reconcile every account and keep your records up to date — so you always know where the business stands and year-end holds no surprises.",
-    metaTitle: "Outsourced Bookkeeping UK for Growing Companies",
+    metaTitle: "Outsourced Bookkeeping Services UK",
     metaDescription:
       "Outsourced bookkeeping for growing UK companies: transactions coded and accounts reconciled every month in Xero or QuickBooks. Get an instant estimate.",
     tool: { kind: "calculator", key: "bookkeeping" },
@@ -176,7 +176,7 @@ const coreServices: Service[] = [
     eyebrow: "Payroll services",
     title: "Your team paid correctly, on time.",
     lede: "We run your payroll each month, send payslips, make the RTI submissions to HMRC and manage pension auto-enrolment — so payday is never a worry.",
-    metaTitle: "Outsourced Payroll Services",
+    metaTitle: "Outsourced Payroll Services UK",
     metaDescription:
       "Outsourced payroll for UK businesses: monthly payroll, payslips, RTI submissions, pension auto-enrolment, starters and leavers. Get an instant estimate.",
     tool: { kind: "calculator", key: "payroll" },
@@ -220,7 +220,7 @@ const coreServices: Service[] = [
     eyebrow: "VAT returns",
     title: "VAT returns, prepared and filed for you.",
     lede: "We prepare your VAT returns from up-to-date books, check them properly and file them with HMRC through Making Tax Digital software — on time, every time.",
-    metaTitle: "VAT Returns & VAT Registration Services",
+    metaTitle: "VAT Return Services UK & VAT Registration",
     metaDescription:
       "VAT returns prepared, reviewed and filed with HMRC under Making Tax Digital, plus help with VAT registration. Get an instant estimate.",
     tool: { kind: "calculator", key: "vat" },
@@ -267,7 +267,7 @@ const coreServices: Service[] = [
     eyebrow: "Annual accounts & Corporation Tax",
     title: "Year-end accounts and tax, done properly.",
     lede: "Every limited company must file statutory accounts with Companies House and a CT600 Corporation Tax return with HMRC. We prepare both, make sure every allowable deduction is claimed and file well before the deadlines.",
-    metaTitle: "Annual Accounts & CT600 Corporation Tax Returns",
+    metaTitle: "Limited Company Accounts & Corporation Tax Returns",
     metaDescription:
       "Statutory year-end accounts and CT600 Corporation Tax returns for UK limited companies, prepared and filed on time. Get an instant estimate.",
     tool: { kind: "calculator", key: "annual-accounts" },

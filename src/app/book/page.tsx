@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Check, Clock, Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
@@ -6,12 +7,12 @@ import { BookingWidget } from "@/components/booking/BookingWidget";
 import { PageHero } from "@/components/sections/PageHero";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Book a Discovery Call",
   description:
     "Book a free 30-minute discovery call with Reckonwell to talk about outsourced bookkeeping, financial operations or compliance for your business.",
-  alternates: { canonical: "/book" },
-};
+  path: "/book",
+});
 
 const expect = [
   "A relaxed conversation about your business and your current setup",
