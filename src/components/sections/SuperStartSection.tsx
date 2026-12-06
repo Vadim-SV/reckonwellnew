@@ -12,6 +12,14 @@ export const superStartStages = [
   { title: "Grow", text: "Access ongoing accounting and finance support as your business develops." },
 ];
 
+/** Shorter stage wording for the homepage; /startups uses the full `superStartStages`. */
+const homeStages = [
+  { title: "Start", text: "Guidance on setting up your UK limited company." },
+  { title: "Set up", text: "Accounting, invoices and records organised from day one." },
+  { title: "Stay compliant", text: "Corporation Tax, accounts, VAT and payroll explained." },
+  { title: "Grow", text: "Ongoing support as your business develops." },
+];
+
 /** Super Start — Reckonwell's offer for new and recently formed companies (homepage). */
 export function SuperStartSection() {
   return (
@@ -26,13 +34,12 @@ export function SuperStartSection() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="text-lg leading-relaxed">
-              From company formation support to accounting, bookkeeping and tax compliance, we&apos;ll help you build the right
-              foundations for your new business.
+              Company formation support, accounting and tax compliance for new businesses.
             </p>
           </Reveal>
         </div>
 
-        <GrowthJourney stages={superStartStages} className="mt-14" />
+        <GrowthJourney stages={homeStages} className="mt-14" />
 
         <Reveal className="mt-12 flex flex-col gap-3 sm:flex-row">
           <ButtonLink href="/startups#calculator" size="lg">

@@ -155,7 +155,8 @@ Ten items, nine open; payroll is resolved. See [`pricing-conflicts-report.md`](.
 | 13 | Point www.reckonwell.com at the new deployment (after approval) | Reckonwell | ☐ |
 | 14 | Submit the sitemap in Google Search Console; monitor 404s for 2–4 weeks | Reckonwell | ☐ |
 | 15 | Canonical domain: choose final domain; noindex `*.vercel.app` until cut-over (Stage 07 doc) | Reckonwell / dev | ☐ |
-| 16 | Approve testimonials, then set `TESTIMONIALS_APPROVED = true` | Reckonwell | ☐ |
+| 16 | Testimonials shown (owner brief, 6 Dec) — confirm you're happy quoting the two Trustpilot reviews | Reckonwell | ◐ |
+| 20 | Confirm credentials: IAB Practice Licence, HMRC-registered agent, AML supervisor body, Xero/QuickBooks certifications (Stage 09 doc) | Reckonwell | ☐ |
 | 17 | Confirm formation wording (guidance vs incorporation / filing agent status) | Reckonwell | ☐ |
 | 18 | Approve partner programme terms (10%, "net monthly fee" definition, open questions) | Reckonwell | ☐ |
 | 19 | Approve builder indicative prices, payment-control and credit-control wording (Stage 08 doc) | Reckonwell | ☐ |
