@@ -10,6 +10,7 @@ export function labelForSource(source: string): string {
     partners: "Partner programme",
     startups: "Startups (Founder's Launch Offer)",
     book: "Book a discovery call",
+    "get-a-quote": "Get a quote (finance package)",
   };
   if (fixed[source]) return fixed[source];
   const service = services.find((s) => s.slug === source);

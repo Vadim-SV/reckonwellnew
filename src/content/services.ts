@@ -1,10 +1,10 @@
 import type { CalculatorKey } from "@/lib/pricing/registry";
-import type { ScopingKey } from "@/lib/scoping/registry";
+import type { SectionScopingKey } from "@/lib/scoping/registry";
 import { operationsServices } from "./services-operations";
 
 export type Faq = { question: string; answer: string };
 
-export type ServiceTool = { kind: "calculator"; key: CalculatorKey } | { kind: "scoping"; key: ScopingKey };
+export type ServiceTool = { kind: "calculator"; key: CalculatorKey } | { kind: "scoping"; key: SectionScopingKey };
 
 export type IllustrationKey =
   | "bookkeeping"

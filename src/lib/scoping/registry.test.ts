@@ -39,8 +39,10 @@ describe("scoping tools", () => {
     ).toBe(false);
   });
 
-  it("never outputs a monetary amount", () => {
-    expect(scopingKeys.length).toBe(7);
+  it("never outputs a monetary amount (except the finance package, which reuses the calculators)", () => {
+    // 7 requirements tools + the finance package. Only the package shows prices,
+    // and only from the existing bookkeeping / payroll / VAT calculators.
+    expect(scopingKeys.length).toBe(8);
     const r = safeScope("startup-launch", {
       stage: "just-incorporated",
       structure: "unsure",

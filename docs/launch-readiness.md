@@ -158,3 +158,4 @@ Ten items, nine open; payroll is resolved. See [`pricing-conflicts-report.md`](.
 | 16 | Approve testimonials, then set `TESTIMONIALS_APPROVED = true` | Reckonwell | ☐ |
 | 17 | Confirm formation wording (guidance vs incorporation / filing agent status) | Reckonwell | ☐ |
 | 18 | Approve partner programme terms (10%, "net monthly fee" definition, open questions) | Reckonwell | ☐ |
+| 19 | Approve builder indicative prices, payment-control and credit-control wording (Stage 08 doc) | Reckonwell | ☐ |

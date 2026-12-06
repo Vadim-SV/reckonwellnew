@@ -1,4 +1,13 @@
 import { z } from "zod";
+import {
+  buildPackage,
+  financePackageSchema,
+  formatGbp,
+  packageAnswers,
+  packagePricingNote,
+  TAILORED_LABEL,
+  type FinancePackageInputs,
+} from "./finance-package";
 
 /**
  * Scoping tools for services without approved pricing. They turn a visitor's
@@ -13,6 +22,8 @@ export type ScopeSummary = {
   /** What we'd set up or take on, based on the answers. */
   focus: string[];
   pricingNote: string;
+  /** Optional detail blocks (e.g. per-service responsibilities), rendered in emails and the PDF. */
+  sections?: { title: string; lines: string[] }[];
 };
 
 const TAILORED =
@@ -177,9 +188,12 @@ const schemas = {
     needs: many(options.startupNeeds),
     transactionsPerMonth: pick(options.monthlyVolume),
   }),
+  "finance-package": financePackageSchema,
 } as const;
 
 export type ScopingKey = keyof typeof schemas;
+/** Tools rendered by <ScopingSection> (the finance package has its own builder). */
+export type SectionScopingKey = Exclude<ScopingKey, "finance-package">;
 export type ScopingInputs<K extends ScopingKey> = z.infer<(typeof schemas)[K]>;
 
 const software = (s: string) =>
@@ -339,6 +353,25 @@ const summarise: { [K in ScopingKey]: (i: ScopingInputs<K>) => ScopeSummary } = 
       ],
       focus,
       pricingNote: "Founder's Launch Offer: priced for your setup. We'll send a tailored quote after a short call.",
+    };
+  },
+  "finance-package"(i: FinancePackageInputs) {
+    const r = buildPackage(i);
+    return {
+      headline: r.lines.length
+        ? `Outsourced finance package: ${r.lines.map((l) => l.name).join(", ")}`
+        : "Outsourced finance package: no services selected yet",
+      items: packageAnswers(i),
+      focus: r.lines.flatMap((l) => l.included),
+      pricingNote: packagePricingNote(r),
+      sections: r.lines.map((l) => ({
+        title: `${l.name} — ${l.frequency} — ${l.monthly !== null ? `indicative ${formatGbp(l.monthly)} a month` : TAILORED_LABEL}`,
+        lines: [
+          ...l.included.map((x) => `We handle: ${x}`),
+          ...l.client.map((x) => `You: ${x}`),
+          ...l.exclusions.map((x) => `Not included: ${x}`),
+        ],
+      })),
     };
   },
 };

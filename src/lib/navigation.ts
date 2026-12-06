@@ -40,6 +40,8 @@ export const footerNav = {
   industries: industries.map((i) => ({ label: i.name, href: `/industries/${i.slug}` })),
   company: [
     { label: "Get in touch", href: "/contact" },
+    { label: "Build your finance package", href: "/outsourced-finance-quote" },
+    { label: "Get a quote", href: "/get-a-quote" },
     { label: "Instant quote", href: "/instant-quote" },
     { label: "Partner with us", href: "/partners" },
     { label: "All services", href: "/services" },

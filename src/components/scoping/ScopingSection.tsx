@@ -4,11 +4,11 @@ import { useMemo, useState } from "react";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
-import { scope, type ScopingInputs, type ScopingKey } from "@/lib/scoping/registry";
+import { scope, type ScopingInputs, type SectionScopingKey } from "@/lib/scoping/registry";
 import { ScopePanel } from "./ScopePanel";
 import { scopingDefaults, scopingForms } from "./forms";
 
-type Props<K extends ScopingKey> = {
+type Props<K extends SectionScopingKey> = {
   tool: K;
   source: string;
   title: string;
@@ -22,7 +22,7 @@ type Props<K extends ScopingKey> = {
  * Requirements tool (answers + live summary) followed by the enquiry form.
  * Used where there is no approved pricing — it never shows a price.
  */
-export function ScopingSection<K extends ScopingKey>({
+export function ScopingSection<K extends SectionScopingKey>({
   tool,
   source,
   title,

@@ -12,7 +12,7 @@ const { chromium } = require('playwright');
 const pages = ['/', '/services', '/outsourced-financial-operations', '/bookkeeping-services', '/payroll-services', '/vat-returns', '/annual-accounts-ct600', '/self-assessment', '/making-tax-digital', '/r-and-d-tax-relief',
   '/services/accounts-payable', '/services/credit-control', '/services/management-accounts', '/services/month-end-close', '/services/accounting-systems', '/services/group-companies',
   '/industries', '/industries/technology', '/industries/ecommerce', '/industries/property', '/industries/manufacturing', '/industries/hospitality',
-  '/startups', '/partners', '/instant-quote', '/book', '/contact', '/privacy-policy', '/terms-of-service', '/nope-404'];
+  '/startups', '/partners', '/instant-quote', '/outsourced-finance-quote', '/get-a-quote', '/book', '/contact', '/privacy-policy', '/terms-of-service', '/nope-404'];
 const widths = (process.argv[2] || '320,375,390,414,768').split(',').map(Number);
 (async () => {
   const b = await chromium.launch();

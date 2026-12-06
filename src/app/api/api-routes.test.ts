@@ -154,4 +154,21 @@ describe("enquiry API", () => {
     expect(log.mock.calls.filter((c) => String(c[0]).startsWith("[email:dev]"))).toHaveLength(0);
     log.mockRestore();
   });
+
+  it("accepts a finance package from /get-a-quote and attaches the PDF", async () => {
+    const log = vi.spyOn(console, "info").mockImplementation(() => {});
+    const { financePackageDefaults } = await import("@/lib/scoping/finance-package");
+    const body = {
+      source: "get-a-quote",
+      calculator: { key: "finance-package", inputs: { ...financePackageDefaults, creditControl: true, supplierMode: "prepare-runs" } },
+      contact: { name: "Jane Smith", email: "jane@example.com", consent: true },
+      idempotencyKey: crypto.randomUUID(),
+    };
+    const res = await (await enquiryPOST(req(body, ip()))).json();
+    expect(res.reference).toMatch(/^RW-/);
+    const lines = log.mock.calls.map((c) => String(c[0])).filter((l) => l.startsWith("[email:dev]"));
+    expect(lines).toHaveLength(2);
+    expect(lines.every((l) => l.includes(`Reckonwell-${res.reference}.pdf`))).toBe(true);
+    log.mockRestore();
+  });
 });

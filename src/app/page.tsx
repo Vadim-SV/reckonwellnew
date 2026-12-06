@@ -3,18 +3,16 @@ import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import {
   ArrowRight,
+  Banknote,
   ChartColumn,
   Check,
-  Clock,
-  Eye,
-  FileCheck,
-  PiggyBank,
+  HandCoins,
   Receipt,
+  ReceiptText,
   TrendingUp,
   UserRound,
   Users,
   Wallet,
-  Workflow,
 } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -24,7 +22,6 @@ import { Reveal } from "@/components/motion/Reveal";
 import { TrustStrip } from "@/components/trust/TrustStrip";
 import { BooksDashboard } from "@/components/illustrations/BooksDashboard";
 import { FinanceWorkflow } from "@/components/illustrations/FinanceWorkflow";
-import { CalculatorSection } from "@/components/calculators/CalculatorSection";
 import { LinkCard } from "@/components/sections/Cards";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { Testimonials } from "@/components/sections/Testimonials";
@@ -36,94 +33,134 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Outsourced Finance & Accounting Services UK | Reckonwell",
   description:
-    "Flexible accounting and outsourced finance support for growing UK businesses. Bookkeeping, payroll, management reporting and cash flow support.",
+    "Outsourced finance operations for UK businesses: credit control, supplier payments, bookkeeping, payroll, VAT and monthly reporting, under an agreed scope.",
   path: "/",
   absoluteTitle: true,
 });
 
-const SERVICES_HREF = "/services";
+const PACKAGE_HREF = "/outsourced-finance-quote";
+const QUOTE_HREF = "/get-a-quote";
 const TALK_HREF = "/book";
 
-/** Conversion paths beyond "Let's talk", for the closing section. */
+/** The four conversion routes, for the closing section. */
 const closingPaths = [
-  { who: "Starting a business", label: "Plan your business launch", href: "/startups" },
-  { who: "Accountants & advisers", label: "Become a partner", href: "/partners" },
-  { who: "Know what you need", label: "Get a quote", href: "/instant-quote" },
+  { who: "Companies needing tailored support", label: "Get a quote", href: QUOTE_HREF },
+  { who: "New companies", label: "Super Start", href: "/startups" },
+  { who: "Professional introducers", label: "Partner with us", href: "/partners" },
 ];
 
-const pressures = [
-  { icon: UserRound, text: "For some businesses, it's the director managing too much." },
-  { icon: Users, text: "For others, it's an overstretched finance team or the rising cost of additional staff." },
-];
-
-const benefits = [
+const audiences = [
   {
-    icon: Clock,
-    title: "Focus on running your business.",
-    text: [
-      "Your time should be spent on customers, operations and growth, not chasing paperwork and managing routine accounting tasks.",
-      "We help take care of the financial workload so you can focus on your business.",
-    ],
+    icon: UserRound,
+    eyebrow: "For business owners",
+    title: "Your time is better spent running the business.",
+    text: "Stop letting invoices, payments and routine financial administration compete with your most important responsibilities.",
   },
   {
-    icon: PiggyBank,
-    title: "Get more from your finance budget.",
-    text: [
-      "Not every growing company needs another full-time finance employee.",
-      "We provide flexible, professionally managed support for the accounting and finance processes you need covered.",
-    ],
-  },
-  {
-    icon: Eye,
-    title: "Stay informed and in control.",
-    text: [
-      "Outsourcing shouldn't mean losing visibility.",
-      "Clear reporting, defined responsibilities and regular communication help you stay informed about your finances.",
-    ],
+    icon: Users,
+    eyebrow: "For growing finance teams",
+    title: "More capacity. Without unnecessary overhead.",
+    text: "Get additional accounting and finance operations support without automatically expanding your permanent team.",
   },
 ];
 
 const operations = [
   {
+    icon: HandCoins,
+    name: "Customer Payments & Credit Control",
+    title: "Stop spending your time chasing unpaid invoices.",
+    text: "We can monitor outstanding invoices, follow up with customers and help you stay on top of overdue payments.",
+    href: "/services/credit-control",
+  },
+  {
+    icon: ReceiptText,
+    name: "Supplier Bills & Payment Management",
+    title: "Know what's due. Stay ahead of supplier payments.",
+    text: "We can organise supplier bills, monitor due dates and prepare payment schedules for your approval.",
+    href: "/services/accounts-payable",
+  },
+  {
     icon: Receipt,
-    title: "Day-to-day accounting",
-    text: "Bookkeeping, transaction processing, reconciliations and routine financial administration.",
+    name: "Bookkeeping & Reconciliations",
+    title: "Keep your financial records under control.",
+    text: "Routine transactions, reconciliations and accounting records maintained through an agreed process.",
     href: "/bookkeeping-services",
   },
   {
+    icon: Banknote,
+    name: "Payroll & VAT",
+    title: "Stay on top of recurring obligations.",
+    text: "Structured payroll and VAT support that keeps agreed responsibilities organised.",
+    href: "/payroll-services",
+  },
+  {
     icon: ChartColumn,
-    title: "Monthly reporting",
-    text: "Management accounts, financial performance reporting and month-end support.",
+    name: "Monthly Management Reporting",
+    title: "Know how your business is performing.",
+    text: "Receive financial information that helps you understand performance, costs and profitability.",
     href: "/services/management-accounts",
   },
   {
     icon: Wallet,
-    title: "Cash flow & working capital",
-    text: "Cash forecasting, outstanding invoices, upcoming commitments and financial visibility.",
-    href: "/services/credit-control",
-  },
-  {
-    icon: FileCheck,
-    title: "Accounting & compliance",
-    text: "Annual accounts, corporation tax, VAT, payroll and related compliance services.",
-    href: "/annual-accounts-ct600",
-  },
-  {
-    icon: Workflow,
-    title: "Finance process improvement",
-    text: "Accounting systems, workflow improvements, automation and financial controls.",
-    href: "/services/accounting-systems",
+    name: "Cash Flow Monitoring",
+    title: "Understand what's coming next.",
+    text: "Keep visibility over expected receipts, upcoming commitments and potential cash pressures.",
+    href: "/outsourced-financial-operations",
   },
 ];
 
 const steps = [
-  { title: "Understand your business", text: "We discuss your financial workload, existing arrangements and operational needs." },
-  { title: "Agree the right support", text: "We define the services, responsibilities, deliverables and fees." },
-  { title: "Take the work off your hands", text: "We establish the agreed processes and reporting schedule." },
-  { title: "Support your growth", text: "As your business changes, we can review and adjust the level of support." },
+  { title: "Choose your support", text: "Select the financial tasks you'd like us to handle." },
+  { title: "Agree the responsibilities", text: "We review your requirements and confirm the scope, service frequency and fees." },
+  { title: "Establish the process", text: "We agree how information is shared, how approvals work and when reporting takes place." },
+  { title: "Let us handle the routine", text: "We carry out the agreed work, keep you informed and highlight matters that require your decision." },
+];
+
+const responsibilities = [
+  {
+    area: "Customer payments",
+    we: "We issue reminders and carry out the agreed follow-ups.",
+    you: "You make the commercial decisions, handle disputed claims and decide when to escalate.",
+  },
+  {
+    area: "Supplier payments",
+    we: "We process bills and prepare payment schedules or runs.",
+    you: "You authorise and release every payment.",
+  },
+  {
+    area: "Accounting",
+    we: "We handle the agreed recordkeeping and reconciliation work.",
+    you: "You provide the information and approvals we need.",
+  },
+  {
+    area: "Management reporting",
+    we: "We prepare the agreed reports.",
+    you: "You and your management team make the business decisions.",
+  },
+];
+
+const essentials = [
+  { label: "Annual accounts & Corporation Tax", href: "/annual-accounts-ct600" },
+  { label: "VAT returns", href: "/vat-returns" },
+  { label: "Payroll", href: "/payroll-services" },
+  { label: "Bookkeeping", href: "/bookkeeping-services" },
+  { label: "Self Assessment", href: "/self-assessment" },
+  { label: "Making Tax Digital", href: "/making-tax-digital" },
+  { label: "R&D tax relief", href: "/r-and-d-tax-relief" },
+  { label: "Accounting systems", href: "/services/accounting-systems" },
 ];
 
 const faqs = [
+  {
+    question: "Will you make payments from our bank account?",
+    answer:
+      "No. We prepare supplier payment schedules or runs for your approval. You authorise and release every payment from your own bank account, and we never hold your funds.",
+  },
+  {
+    question: "How do you contact our customers about unpaid invoices?",
+    answer:
+      "In the way we agree with you: the channel, tone and frequency of reminders and follow-ups. Disputes and commercial decisions come back to you. We don't guarantee collection or provide legal debt recovery.",
+  },
   {
     question: "Do we have to replace our current finance team?",
     answer:
@@ -163,21 +200,18 @@ export default function HomePage() {
               <em className="text-navy">Your finance workload shouldn&apos;t.</em>
             </h1>
             <p className="rise mt-7 max-w-xl text-lg font-medium text-ink" style={{ animationDelay: "60ms" }}>
-              Accounting and outsourced finance support for growing businesses.
+              From chasing customer payments and preparing supplier payment runs to bookkeeping and monthly reporting, we handle
+              the recurring financial work behind your business.
             </p>
-            <div className="rise mt-4 max-w-xl space-y-3 text-lg leading-relaxed" style={{ animationDelay: "120ms" }}>
-              <p>As your business expands, so do the financial responsibilities behind it.</p>
-              <p>
-                Reckonwell helps you manage the workload, keep costs under control and stay focused on what matters most:
-                running your business.
-              </p>
-            </div>
+            <p className="rise mt-4 max-w-xl text-lg leading-relaxed" style={{ animationDelay: "120ms" }}>
+              Choose what you&apos;d like us to take care of. We&apos;ll agree the scope, establish a routine and keep you informed.
+            </p>
             <div className="rise mt-10 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "180ms" }}>
-              <ButtonLink href={SERVICES_HREF} size="lg">
-                Explore our services
+              <ButtonLink href={PACKAGE_HREF} size="lg">
+                Build Your Finance Package
               </ButtonLink>
-              <ButtonLink href={TALK_HREF} variant="secondary" size="lg">
-                Let&apos;s talk
+              <ButtonLink href="#how-it-works" variant="secondary" size="lg">
+                See How It Works
               </ButtonLink>
             </div>
           </div>
@@ -193,19 +227,19 @@ export default function HomePage() {
         </Container>
       </Section>
 
-      {/* Growth brings opportunity */}
+      {/* More business. More financial work. */}
       <Section>
         <Container className="grid gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-20">
           <div>
             <Reveal>
               <h2 className="text-4xl leading-tight sm:text-5xl">
-                Growth brings opportunity.
+                More business.
                 <br />
-                <em className="text-navy">And more to manage.</em>
+                <em className="text-navy">More financial work.</em>
               </h2>
             </Reveal>
             <ul className="mt-10 flex flex-wrap gap-3" aria-label="What growth brings">
-              {["More customers.", "More suppliers.", "More transactions."].map((t, i) => (
+              {["More customers.", "More invoices.", "More suppliers."].map((t, i) => (
                 <Reveal key={t} delay={i * 0.1}>
                   <li className="flex items-center gap-2.5 rounded-full border border-hairline bg-white/70 py-2.5 pr-5 pl-3 font-display text-xl text-ink shadow-card sm:text-2xl">
                     <span className="flex size-8 items-center justify-center rounded-full bg-mist text-steel">
@@ -218,71 +252,52 @@ export default function HomePage() {
             </ul>
             <Reveal delay={0.2}>
               <p className="mt-8 max-w-xl text-lg leading-relaxed">
-                Before long, financial administration starts taking up valuable time.
+                Growth brings more customers, more invoices, more suppliers and more responsibilities. Before long, financial
+                administration can become a job of its own.
               </p>
             </Reveal>
           </div>
 
           <div className="flex flex-col justify-center gap-4">
-            {pressures.map((p, i) => (
-              <Reveal key={p.text} delay={0.1 + i * 0.1}>
+            {audiences.map((a, i) => (
+              <Reveal key={a.title} delay={0.1 + i * 0.1}>
                 <div className="flex gap-4 rounded-panel border border-hairline bg-white/70 p-6 shadow-card">
                   <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-sand text-navy">
-                    <p.icon className="size-5" aria-hidden />
+                    <a.icon className="size-5" aria-hidden />
                   </span>
-                  <p className="text-lg leading-relaxed text-ink">{p.text}</p>
+                  <div>
+                    <Eyebrow>{a.eyebrow}</Eyebrow>
+                    <h3 className="mt-2 text-2xl leading-snug">{a.title}</h3>
+                    <p className="mt-2 leading-relaxed">{a.text}</p>
+                  </div>
                 </div>
               </Reveal>
             ))}
             <Reveal delay={0.3}>
               <p className="mt-4 rounded-panel bg-navy px-6 py-5 font-display text-2xl leading-snug text-cream sm:text-3xl">
-                There&apos;s a more flexible way to manage it.
+                Finance operations, taken care of.
               </p>
             </Reveal>
           </div>
         </Container>
       </Section>
 
-      {/* The support you need */}
-      <Section tone="sand">
+      {/* Operational services */}
+      <Section tone="sand" aria-labelledby="operations-title">
         <Container>
           <Reveal className="max-w-3xl">
-            <h2 className="text-4xl leading-tight sm:text-5xl">
-              The support you need.
-              <br />
-              <em className="text-navy">Without unnecessary overhead.</em>
+            <Eyebrow>Outsourced finance operations</Eyebrow>
+            <h2 id="operations-title" className="mt-4 text-4xl leading-tight sm:text-5xl">
+              The finance work that keeps your business running. <em className="text-navy">Handled.</em>
             </h2>
-          </Reveal>
-          <div className="mt-14 grid gap-5 md:grid-cols-3">
-            {benefits.map((b, i) => (
-              <Reveal key={b.title} delay={i * 0.08} className="flex h-full flex-col rounded-panel bg-cream p-7 shadow-card sm:p-8">
-                <span className="flex size-12 items-center justify-center rounded-full bg-navy text-cream">
-                  <b.icon className="size-5" aria-hidden />
-                </span>
-                <h3 className="mt-6 text-2xl">{b.title}</h3>
-                <div className="mt-3 space-y-3 leading-relaxed">
-                  {b.text.map((t) => (
-                    <p key={t}>{t}</p>
-                  ))}
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </Section>
-
-      {/* Finance operations */}
-      <Testimonials />
-
-      <Section>
-        <Container>
-          <Reveal className="max-w-3xl">
-            <Eyebrow>What we cover</Eyebrow>
-            <h2 className="mt-4 text-4xl leading-tight sm:text-5xl">Finance operations that work around your business.</h2>
+            <p className="mt-5 text-lg leading-relaxed">
+              From everyday transactions to customer collections and supplier payment preparation, Reckonwell helps manage the
+              financial processes your business depends on.
+            </p>
           </Reveal>
           <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {operations.map((o, i) => (
-              <Reveal key={o.title} delay={(i % 3) * 0.06}>
+              <Reveal key={o.name} delay={(i % 3) * 0.06}>
                 <Link
                   href={o.href}
                   className="group flex h-full flex-col rounded-panel border border-hairline bg-white/70 p-7 transition-all duration-300 hover:-translate-y-0.5 hover:border-navy/40 hover:bg-white hover:shadow-card"
@@ -290,82 +305,59 @@ export default function HomePage() {
                   <span className="flex size-11 items-center justify-center rounded-full bg-mist text-steel transition-colors group-hover:bg-navy group-hover:text-cream">
                     <o.icon className="size-5" aria-hidden />
                   </span>
-                  <h3 className="mt-5 flex items-start justify-between gap-3 text-2xl">
-                    {o.title}
+                  <p className="mt-5 flex items-start justify-between gap-3 text-xs font-medium uppercase tracking-[0.16em] text-muted">
+                    {o.name}
                     <ArrowRight
-                      className="mt-1.5 size-4 shrink-0 text-navy/40 transition-transform group-hover:translate-x-1 group-hover:text-navy"
+                      className="size-4 shrink-0 text-navy/40 transition-transform group-hover:translate-x-1 group-hover:text-navy"
                       aria-hidden
                     />
-                  </h3>
+                  </p>
+                  <h3 className="mt-3 text-2xl leading-snug">{o.title}</h3>
                   <p className="mt-3 leading-relaxed">{o.text}</p>
                 </Link>
               </Reveal>
             ))}
-            <Reveal delay={0.12}>
-              <div className="flex h-full flex-col justify-between gap-6 rounded-panel bg-navy p-7 text-cream">
-                <p className="font-display text-2xl leading-snug">
-                  One service or several — we cover the finance work you need, when you need it.
-                </p>
-                <ButtonLink href={SERVICES_HREF} variant="light">
-                  Explore our services <ArrowRight className="size-4" aria-hidden />
-                </ButtonLink>
-              </div>
-            </Reveal>
           </div>
+          <Reveal className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <ButtonLink href={PACKAGE_HREF} size="lg">
+              Choose What We Handle <ArrowRight className="size-4" aria-hidden />
+            </ButtonLink>
+            <Link href="/services" className="inline-flex min-h-11 items-center px-2 text-sm text-steel underline-offset-4 hover:underline">
+              Or explore all our services
+            </Link>
+          </Reveal>
         </Container>
       </Section>
 
-      {/* Monthly workflow (scroll-driven) */}
-      <Section tone="mist" aria-labelledby="workflow-title">
+      {/* Monthly operations workflow (scroll-driven) */}
+      <Section tone="mist" id="how-it-works" aria-labelledby="workflow-title" className="scroll-mt-20">
         <Container>
           <Reveal className="max-w-2xl">
-            <Eyebrow>Every month</Eyebrow>
+            <Eyebrow>How it works, every month</Eyebrow>
             <h2 id="workflow-title" className="mt-4 text-4xl leading-tight sm:text-5xl">
-              What happens to your books each month
+              Your financial operations. <em className="text-navy">Working in the background.</em>
             </h2>
-            <p className="mt-5 text-lg leading-relaxed">A steady routine, not a scramble at year-end. Scroll through a typical month.</p>
+            <p className="mt-5 text-lg leading-relaxed">
+              Once we&apos;ve agreed your services and responsibilities, we work to a defined schedule, keeping the agreed processes
+              moving and reporting what needs your attention.
+            </p>
+            <p className="mt-3 text-sm text-muted">
+              An illustrative month. Your routine covers only the services you choose, and some steps rely on your approval.
+            </p>
           </Reveal>
           <div className="mt-6 lg:mt-12">
             <FinanceWorkflow />
           </div>
-        </Container>
-      </Section>
-
-      {/* Your way of working */}
-      <Section>
-        <Container className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-20">
           <Reveal>
-            <h2 className="text-4xl leading-tight sm:text-5xl">
-              Your business.
-              <br />
-              <em className="text-navy">Your way of working.</em>
-            </h2>
-            <div className="mt-6 max-w-xl space-y-4 text-lg leading-relaxed">
-              <p>
-                Whether you&apos;re a business owner looking to reclaim your time or an established company looking to reduce
-                the burden on your finance team, we can adapt our support to your requirements.
-              </p>
-              <p>We work alongside your existing people and systems, taking responsibility for clearly defined services.</p>
-            </div>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <ul className="space-y-3 rounded-panel bg-navy p-7 text-cream shadow-float sm:p-9">
-              {["No need to outsource everything.", "No need to build an entire finance department."].map((t) => (
-                <li key={t} className="border-b border-cream/15 pb-3 font-display text-xl leading-snug text-cream/80 sm:text-2xl">
-                  {t}
-                </li>
-              ))}
-              <li className="flex items-start gap-3 pt-2 font-display text-2xl leading-snug sm:text-3xl">
-                <Check className="mt-1.5 size-6 shrink-0 text-steel-light" aria-hidden />
-                Just the right support where you need it.
-              </li>
-            </ul>
+            <p className="mt-6 font-display text-3xl leading-snug text-ink sm:text-4xl">
+              Less day-to-day administration. <em className="text-navy">More time to run your business.</em>
+            </p>
           </Reveal>
         </Container>
       </Section>
 
       {/* Simple to start */}
-      <Section tone="sand">
+      <Section>
         <Container>
           <Reveal className="max-w-3xl">
             <h2 className="text-4xl leading-tight sm:text-5xl">
@@ -388,13 +380,111 @@ export default function HomePage() {
         </Container>
       </Section>
 
-      {/* Calculator + form */}
-      <CalculatorSection
-        calculator="finance-team"
-        source="home"
-        title="Outsource or hire? See the difference."
-        intro="Choose the work you'd like covered. We'll show our indicative monthly fee next to the cost of employing people to do it."
-      />
+      {/* Responsibilities */}
+      <Section tone="sand" aria-labelledby="control-title">
+        <Container className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-16">
+          <Reveal>
+            <h2 id="control-title" className="text-4xl leading-tight sm:text-5xl">
+              You stay in control.
+              <br />
+              <em className="text-navy">We handle the agreed work.</em>
+            </h2>
+            <p className="mt-6 max-w-md text-lg leading-relaxed">
+              We agree exactly what Reckonwell will manage, what your team will approve and how information will be reported.
+            </p>
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
+              The full detail is set out in your quotation and engagement letter before any work starts.
+            </p>
+          </Reveal>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {responsibilities.map((r, i) => (
+              <Reveal key={r.area} delay={(i % 2) * 0.06} className="flex h-full flex-col rounded-panel bg-cream p-6 shadow-card sm:p-7">
+                <h3 className="text-2xl">{r.area}</h3>
+                <p className="mt-4 flex gap-2.5 leading-relaxed">
+                  <Check className="mt-1 size-4 shrink-0 text-positive" aria-hidden />
+                  <span>{r.we}</span>
+                </p>
+                <p className="mt-3 flex gap-2.5 leading-relaxed text-ink">
+                  <UserRound className="mt-1 size-4 shrink-0 text-steel" aria-hidden />
+                  <span>{r.you}</span>
+                </p>
+              </Reveal>
+            ))}
+          </div>
+        </Container>
+      </Section>
+
+      <Testimonials />
+
+      {/* Your finance package (replaces the embedded calculator) */}
+      <Section>
+        <Container className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-20">
+          <Reveal>
+            <h2 className="text-4xl leading-tight sm:text-5xl">
+              Your business.
+              <br />
+              <em className="text-navy">Your finance package.</em>
+            </h2>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed">
+              Tell us which finance processes you&apos;d like to outsource. We&apos;ll help you define the support that fits your
+              business.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <ButtonLink href={PACKAGE_HREF} size="lg">
+                Build Your Finance Package
+              </ButtonLink>
+              <ButtonLink href={QUOTE_HREF} variant="secondary" size="lg">
+                Get a Quote
+              </ButtonLink>
+            </div>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <ul className="space-y-3 rounded-panel bg-navy p-7 text-cream shadow-float sm:p-9">
+              {["No need to outsource everything.", "No need to build an entire finance department."].map((t) => (
+                <li key={t} className="border-b border-cream/15 pb-3 font-display text-xl leading-snug text-cream/80 sm:text-2xl">
+                  {t}
+                </li>
+              ))}
+              <li className="flex items-start gap-3 pt-2 font-display text-2xl leading-snug sm:text-3xl">
+                <Check className="mt-1.5 size-6 shrink-0 text-steel-light" aria-hidden />
+                Just the right support where you need it.
+              </li>
+            </ul>
+          </Reveal>
+        </Container>
+      </Section>
+
+      {/* Accounting essentials */}
+      <Section tone="mist" aria-labelledby="essentials-title">
+        <Container>
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-16">
+            <Reveal>
+              <h2 id="essentials-title" className="text-4xl leading-tight sm:text-5xl">
+                All the accounting essentials. <em className="text-navy">Under one roof.</em>
+              </h2>
+              <p className="mt-5 text-lg leading-relaxed">
+                Alongside day-to-day finance operations, Reckonwell provides the accounting and compliance support your business
+                needs.
+              </p>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <ul className="grid gap-3 sm:grid-cols-2">
+                {essentials.map((e) => (
+                  <li key={e.href}>
+                    <Link
+                      href={e.href}
+                      className="group flex min-h-12 items-center justify-between gap-3 rounded-card border border-hairline bg-white/70 px-5 py-3 text-ink transition-colors hover:border-navy/40 hover:bg-white"
+                    >
+                      {e.label}
+                      <ArrowRight className="size-4 shrink-0 text-navy/40 transition-transform group-hover:translate-x-1 group-hover:text-navy" aria-hidden />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
+        </Container>
+      </Section>
 
       <SuperStartSection />
 
@@ -445,14 +535,20 @@ export default function HomePage() {
               <em className="text-steel-light">Not your overheads.</em>
             </h2>
             <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-cream/80">
-              Let&apos;s explore how Reckonwell could simplify your financial operations and free up valuable time.
+              Choose the finance work you&apos;d like us to take care of, and see exactly what we&apos;d handle.
             </p>
             <div className="mt-10 flex justify-center">
-              <ButtonLink href={TALK_HREF} variant="light" size="lg" className="w-full sm:w-auto">
-                Let&apos;s talk <ArrowRight className="size-4" aria-hidden />
+              <ButtonLink href={PACKAGE_HREF} variant="light" size="lg" className="w-full sm:w-auto">
+                Build Your Finance Package <ArrowRight className="size-4" aria-hidden />
               </ButtonLink>
             </div>
-            <nav aria-label="Other ways to get started" className="mx-auto mt-10 grid max-w-2xl gap-3 border-t border-cream/15 pt-8 text-left sm:grid-cols-3">
+            <p className="mt-4 text-sm text-cream/70">
+              Prefer to talk it through?{" "}
+              <Link href={TALK_HREF} className="text-cream underline underline-offset-4">
+                Book a call
+              </Link>
+            </p>
+            <nav aria-label="Other ways to get started" className="mx-auto mt-10 grid max-w-3xl gap-3 border-t border-cream/15 pt-8 text-left sm:grid-cols-3">
               {closingPaths.map((p) => (
                 <Link
                   key={p.href}
