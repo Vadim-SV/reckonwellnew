@@ -1,7 +1,7 @@
 "use client";
 
 import { CheckboxGroup, Choice, NumberField, Toggle } from "@/components/calculators/controls";
-import { labels, options, type ScopingInputs, type ScopingKey } from "@/lib/scoping/registry";
+import { labels, options, type ScopingInputs, type ScopingKey, type SectionScopingKey } from "@/lib/scoping/registry";
 
 type FormProps<K extends ScopingKey> = {
   value: ScopingInputs<K>;
@@ -124,7 +124,7 @@ function StartupLaunch({ value: v, set }: FormProps<"startup-launch">) {
   );
 }
 
-export const scopingForms: { [K in ScopingKey]: React.ComponentType<FormProps<K>> } = {
+export const scopingForms: { [K in SectionScopingKey]: React.ComponentType<FormProps<K>> } = {
   "accounts-payable": AccountsPayable,
   "credit-control": CreditControl,
   "management-accounts": ManagementAccounts,
@@ -134,7 +134,7 @@ export const scopingForms: { [K in ScopingKey]: React.ComponentType<FormProps<K>
   "startup-launch": StartupLaunch,
 };
 
-export const scopingDefaults: { [K in ScopingKey]: ScopingInputs<K> } = {
+export const scopingDefaults: { [K in SectionScopingKey]: ScopingInputs<K> } = {
   "accounts-payable": {
     invoicesPerMonth: "50-200",
     arrival: "email",

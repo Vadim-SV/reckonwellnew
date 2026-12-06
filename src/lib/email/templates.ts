@@ -68,6 +68,12 @@ function scopeBlock(s: ScopeSummary): string {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;margin:6px 0 12px;">${items}</table>
 <p style="margin:12px 0 4px;font-weight:bold;color:#12233f;font-size:14px;">What we'd look after</p>
 <ul style="margin:0 0 12px;padding-left:20px;font-size:14px;">${s.focus.map((f) => `<li style="margin:3px 0;">${escapeHtml(f)}</li>`).join("")}</ul>
+${(s.sections ?? [])
+  .map(
+    (sec) => `<p style="margin:14px 0 4px;font-weight:bold;color:#12233f;font-size:14px;">${escapeHtml(sec.title)}</p>
+<ul style="margin:0 0 8px;padding-left:20px;font-size:13px;">${sec.lines.map((l) => `<li style="margin:2px 0;">${escapeHtml(l)}</li>`).join("")}</ul>`,
+  )
+  .join("")}
 <p style="margin:6px 0;font-size:13px;color:#66605c;">${escapeHtml(s.pricingNote)}</p>`;
 }
 

@@ -16,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/startups", 0.8),
     entry("/industries", 0.7),
     ...industries.map((i) => entry(`/industries/${i.slug}`, 0.8)),
+    entry("/outsourced-finance-quote", 0.9),
+    entry("/get-a-quote", 0.8),
     entry("/instant-quote", 0.8),
     entry("/partners", 0.6),
     entry("/book", 0.8),

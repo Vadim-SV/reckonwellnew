@@ -321,6 +321,13 @@ export async function buildEnquiryPdf(input: PdfInput): Promise<Uint8Array> {
     }
     w.heading("What we'd look after");
     for (const f of input.scope.focus) w.text(`•  ${f}`, { size: 10, gap: 1 });
+    if (input.scope.sections?.length) {
+      w.heading("Responsibilities by service");
+      for (const sec of input.scope.sections) {
+        w.text(sec.title, { size: 10, font: bold, color: NAVY, gap: 2 });
+        for (const l of sec.lines) w.text(`•  ${l}`, { size: 9, gap: 1 });
+      }
+    }
     w.heading("Pricing");
     w.text(input.scope.pricingNote, { size: 10 });
   }
