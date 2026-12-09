@@ -1,15 +1,9 @@
-import { ArrowRight, Handshake, Layers, Users } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/motion/Reveal";
-
-export const partnerOpportunities = [
-  { icon: Users, title: "Refer clients", text: "Introduce a business. We agree the scope, onboard and deliver." },
-  { icon: Layers, title: "Extend your capacity", text: "Outsourced bookkeeping, payroll and accounts support for your clients." },
-  { icon: Handshake, title: "Build long-term relationships", text: "Responsibilities and client communication agreed from the start." },
-];
 
 const flow = [
   { node: "You", label: "Introduce a client or a piece of work" },
@@ -26,13 +20,11 @@ export function PartnerProgrammeSection() {
           <Reveal>
             <Eyebrow className="text-steel-light">Partner with Reckonwell</Eyebrow>
             <h2 id="partner-programme-title" className="mt-4 text-4xl leading-tight sm:text-5xl">
-              Your clients need finance support. Let&apos;s deliver it together.
+              Let&apos;s grow <em className="text-steel-light">together.</em>
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-cream/85">
-              Whether you&apos;re looking to refer a client or extend your own practice&apos;s capabilities, Reckonwell offers
-              flexible accounting and finance support for businesses.
+              Refer clients who need professional accounting support or extend your practice&apos;s capacity with Reckonwell.
             </p>
-
           </Reveal>
 
           {/* Connected visual: partner → Reckonwell → client */}
@@ -59,19 +51,7 @@ export function PartnerProgrammeSection() {
           </Reveal>
         </div>
 
-        <ul className="mt-14 grid gap-5 md:grid-cols-3">
-          {partnerOpportunities.map((o, i) => (
-            <li key={o.title}>
-              <Reveal delay={i * 0.08} className="flex h-full flex-col rounded-panel border border-cream/15 bg-white/[0.04] p-7">
-                <o.icon className="size-6 text-steel-light" aria-hidden />
-                <h3 className="mt-5 text-2xl">{o.title}</h3>
-                <p className="mt-3 leading-relaxed text-cream/80">{o.text}</p>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
-
-        <Reveal className="mt-10 rounded-card border border-cream/15 p-6 text-sm leading-relaxed text-cream/75">
+        <Reveal className="mt-14 rounded-card border border-cream/15 p-6 text-sm leading-relaxed text-cream/75">
           <p>
             <span className="font-medium text-cream">Referral commission:</span> 10% of the net monthly fee, paid monthly while the
             client remains, subject to programme terms and your own professional disclosure obligations. Outsourcing arrangements
@@ -79,12 +59,9 @@ export function PartnerProgrammeSection() {
           </p>
         </Reveal>
 
-        <Reveal className="mt-10 flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="/partners#partner-form" variant="light" size="lg">
-            Become a partner
-          </ButtonLink>
-          <ButtonLink href="/partners" variant="ghost" size="lg" className="text-cream">
-            Explore our partner programme <ArrowRight className="ml-1.5 size-4" aria-hidden />
+        <Reveal className="mt-10">
+          <ButtonLink href="/partners" variant="light" size="lg">
+            Become a Partner <ArrowRight className="ml-1.5 size-4" aria-hidden />
           </ButtonLink>
         </Reveal>
       </Container>

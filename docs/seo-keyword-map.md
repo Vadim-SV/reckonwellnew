@@ -9,7 +9,7 @@ or differentiate them rather than adding a third page.
 
 | Page | Primary intent (title) | Supporting terms used in headings/copy |
 | --- | --- | --- |
-| `/` | outsourced finance operations UK / outsourced accounting services | finance outsourcing for SMEs, credit control outsourcing, outsourced accounts receivable, accounts payable outsourcing, supplier payment administration (brief mentions, linking to the dedicated pages below) |
+| `/` | outsourced finance operations UK / outsourced accounting services | accountants for growing businesses, bookkeeping services, outsourced credit control, accounts payable services, management accounting services (homepage copy and service-card links, Stage 10); finance outsourcing for SMEs, credit control outsourcing, outsourced accounts receivable, accounts payable outsourcing, supplier payment administration (brief mentions, linking to the dedicated pages below) |
 | `/outsourced-finance-quote` | outsourced finance package / quote (transactional) | build a finance package, outsourced finance pricing |
 | `/get-a-quote` | accounting / outsourced finance quote (transactional) | — |
 | `/services/credit-control` | credit control outsourcing / outsourced accounts receivable | — |

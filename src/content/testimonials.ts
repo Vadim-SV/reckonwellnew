@@ -1,23 +1,42 @@
 /**
- * Client testimonials.
+ * Client reviews, shown beneath the homepage hero.
  *
- * Source: Reckonwell's public Trustpilot profile ("Reckonwell Finance"),
+ * PRIMARY SOURCE: Google reviews (no API, no widget, no paid service — every
+ * review is copied in by hand).
+ *
+ * Status, 9 December 2026: no Google Business Profile for Reckonwell could be
+ * found or verified, so GOOGLE_PROFILE_URL is null and `googleReviews` is
+ * empty. Until both are filled in, the site keeps showing the two genuine
+ * reviews from Reckonwell's public Trustpilot profile ("Reckonwell Finance"),
  * https://uk.trustpilot.com/review/reckonwell.com — checked 1 December 2026.
- * Both reviews were labelled "Invited" (not "Verified") by Trustpilot.
- * Quotes are copied exactly; do not edit or shorten them.
+ * Both were labelled "Invited" (not "Verified") by Trustpilot.
  *
- * PUBLISHING: quotes appear on the website only when TESTIMONIALS_APPROVED is
- * true. Switched on 6 Dec 2026 after the owner asked for genuine client
- * testimonials with names and sources on the homepage. Set it to false to show
- * only a link to the review profile. Never describe these as "verified":
- * Trustpilot labels them "Invited".
+ * HOW TO ADD GOOGLE REVIEWS (manual, owner-approved only):
+ * 1. Set GOOGLE_PROFILE_URL to the verified Business Profile review link
+ *    (e.g. the "Read reviews" link from Google Maps, or a g.page/.../review URL).
+ * 2. For each approved review, open it on Google Maps, use "Share review" to
+ *    copy its direct link, and add an entry to `googleReviews` with the quote
+ *    copied exactly (short reviews are fine — never edit or combine them), the
+ *    reviewer's name as shown on Google, the month and year, and that link.
+ * 3. Once at least one Google review is listed, the homepage switches to the
+ *    Google reviews and the "See our reviews on Google" link automatically,
+ *    and the Trustpilot links are no longer shown.
  *
- * Never add invented testimonials, client names, logos or ratings, and do not
- * add review or AggregateRating structured data.
+ * Never add invented, paraphrased or placeholder reviews, client names, star
+ * ratings or review counts, and never add Review or AggregateRating
+ * structured data.
  */
-export const TESTIMONIALS_APPROVED = true; // owner asked to display genuine, verified reviews (brief of 6 Dec 2026)
 
-export const REVIEWS_URL = "https://uk.trustpilot.com/review/reckonwell.com";
+/** Master switch: set to false to hide all quotes and show only a profile link. */
+export const TESTIMONIALS_APPROVED = true;
+
+/** Verified Google Business Profile review link. null until verified by the owner. */
+export const GOOGLE_PROFILE_URL: string | null = null;
+
+/** Trustpilot profile, used only until approved Google reviews are available. */
+export const TRUSTPILOT_PROFILE_URL = "https://uk.trustpilot.com/review/reckonwell.com";
+
+export type ReviewSource = "Google" | "Trustpilot";
 
 export type Testimonial = {
   quote: string;
@@ -26,11 +45,15 @@ export type Testimonial = {
   date: string;
   /** Short note on what the client used, taken from the review itself. */
   context?: string;
-  source: "Trustpilot";
+  source: ReviewSource;
+  /** Direct link to the original review. */
   sourceUrl: string;
 };
 
-export const testimonials: Testimonial[] = [
+/** Approved Google reviews, copied in by hand. Empty until the profile is verified. */
+export const googleReviews: Testimonial[] = [];
+
+const trustpilotReviews: Testimonial[] = [
   {
     quote: "Very responsive, reliable and knowledgeable accountants.",
     name: "Krasimira Zagarova",
@@ -46,3 +69,13 @@ export const testimonials: Testimonial[] = [
     sourceUrl: "https://uk.trustpilot.com/reviews/669bae9aa3fdb9fded0a72af",
   },
 ];
+
+const googleProfile = googleReviews.length > 0 ? GOOGLE_PROFILE_URL : null;
+
+/** The reviews currently shown: Google once available, otherwise Trustpilot. */
+export const testimonials: Testimonial[] = googleProfile ? googleReviews : trustpilotReviews;
+
+/** Profile link and label that accompany the reviews shown. */
+export const reviewsProfile: { href: string; label: string; source: ReviewSource } = googleProfile
+  ? { href: googleProfile, label: "See our reviews on Google", source: "Google" }
+  : { href: TRUSTPILOT_PROFILE_URL, label: "Read our reviews", source: "Trustpilot" };

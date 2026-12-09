@@ -1,6 +1,5 @@
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/motion/Reveal";
 import { GrowthJourney } from "@/components/illustrations/GrowthJourney";
@@ -27,26 +26,22 @@ export function SuperStartSection() {
       <Container>
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
           <Reveal>
-            <Eyebrow>Starting a business?</Eyebrow>
-            <h2 id="super-start-title" className="mt-4 text-4xl leading-tight sm:text-5xl">
-              Give your business a <em className="text-navy">Super Start.</em>
+            <h2 id="super-start-title" className="text-4xl leading-tight sm:text-5xl">
+              Starting a business? <em className="text-navy">Give it a Super Start.</em>
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="text-lg leading-relaxed">
-              Company formation support, accounting and tax compliance for new businesses.
+              From setting up your company to managing accounts and tax obligations, get the right support from day one.
             </p>
           </Reveal>
         </div>
 
         <GrowthJourney stages={homeStages} className="mt-14" />
 
-        <Reveal className="mt-12 flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="/startups#calculator" size="lg">
-            Plan your business launch
-          </ButtonLink>
-          <ButtonLink href="/contact" variant="secondary" size="lg">
-            Speak to an accountant
+        <Reveal className="mt-12">
+          <ButtonLink href="/startups" size="lg">
+            Explore Super Start
           </ButtonLink>
         </Reveal>
       </Container>

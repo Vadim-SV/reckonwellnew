@@ -2,35 +2,52 @@ import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/motion/Reveal";
-import { REVIEWS_URL, TESTIMONIALS_APPROVED, testimonials } from "@/content/testimonials";
+import { CredentialsStrip } from "@/components/trust/CredentialsStrip";
+import { TESTIMONIALS_APPROVED, reviewsProfile, testimonials } from "@/content/testimonials";
 
 /**
- * "What our clients say." Shows genuine, approved quotes only. Until the
- * quotes are approved, it shows a link to the real review profile instead.
- * No ratings, invented reviews or review structured data.
+ * "What our clients say." Shows genuine, approved reviews only, copied in by
+ * hand (Google once a verified profile and approved reviews exist, otherwise
+ * the existing Trustpilot reviews). Until quotes are approved, it shows a link
+ * to the real review profile instead. No ratings, review counts, invented
+ * reviews, widgets or review structured data.
+ *
+ * With `withCredentials`, the credentials strip sits above the reviews in the
+ * same section, forming one trust block beneath the homepage hero.
  */
-export function Testimonials({ approved = TESTIMONIALS_APPROVED }: { approved?: boolean }) {
+export function Testimonials({
+  approved = TESTIMONIALS_APPROVED,
+  withCredentials = false,
+}: {
+  approved?: boolean;
+  withCredentials?: boolean;
+}) {
   return (
-    <Section tone="mist" aria-labelledby="testimonials-title">
+    <Section tone={withCredentials ? "sand" : "mist"} aria-labelledby="testimonials-title">
       <Container>
+        {withCredentials && (
+          <div className="mb-14 border-b border-hairline pb-12 sm:mb-16">
+            <CredentialsStrip />
+          </div>
+        )}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <Reveal className="max-w-2xl">
             <h2 id="testimonials-title" className="text-4xl leading-tight sm:text-5xl">
               What our clients say.
             </h2>
             <p className="mt-5 text-lg leading-relaxed">
-              Trusted accounting support for businesses that value reliability, responsiveness and professional expertise.
+              Genuine reviews from the businesses we work with, each linked to the original.
             </p>
           </Reveal>
           {approved && (
             <Reveal delay={0.1}>
               <a
-                href={REVIEWS_URL}
+                href={reviewsProfile.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-11 items-center gap-1.5 text-[15px] font-medium text-steel underline-offset-4 hover:underline"
               >
-                Read our reviews <ArrowUpRight className="size-4" aria-hidden />
+                {reviewsProfile.label} <ArrowUpRight className="size-4" aria-hidden />
               </a>
             </Reveal>
           )}
@@ -71,14 +88,14 @@ export function Testimonials({ approved = TESTIMONIALS_APPROVED }: { approved?: 
         ) : (
           <Reveal delay={0.1}>
             <a
-              href={REVIEWS_URL}
+              href={reviewsProfile.href}
               target="_blank"
               rel="noopener noreferrer"
               className="group mt-10 flex flex-col justify-between gap-4 rounded-panel border border-hairline bg-white/70 p-7 shadow-card transition-colors hover:border-navy/40 sm:flex-row sm:items-center sm:p-8"
             >
-              <span className="font-display text-2xl text-ink">Read reviews from our clients on Trustpilot.</span>
+              <span className="font-display text-2xl text-ink">Read reviews from our clients on {reviewsProfile.source}.</span>
               <span className="inline-flex items-center gap-1.5 text-[15px] font-medium text-steel">
-                Read our reviews
+                {reviewsProfile.label}
                 <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
               </span>
             </a>
