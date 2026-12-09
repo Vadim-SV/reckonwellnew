@@ -37,14 +37,14 @@ export function Testimonials({ approved = TESTIMONIALS_APPROVED }: { approved?: 
         </div>
 
         {approved ? (
-          <div className="mt-12 grid gap-5 md:grid-cols-2">
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
             {testimonials.map((t, i) => (
               <Reveal key={t.sourceUrl} delay={i * 0.1}>
-                <figure className="relative flex h-full flex-col justify-between overflow-hidden rounded-panel border border-hairline bg-white/80 p-8 shadow-card sm:p-10">
+                <figure className="relative flex h-full flex-col justify-between overflow-hidden rounded-panel border border-hairline bg-white/80 p-7 shadow-card sm:p-8">
                   <span aria-hidden className="pointer-events-none absolute -top-6 left-6 font-display text-[9rem] leading-none text-steel-light/40">
                     &ldquo;
                   </span>
-                  <blockquote className="relative pt-10">
+                  <blockquote className="relative pt-6">
                     <p className="font-display text-2xl leading-snug text-ink sm:text-3xl">{t.quote}</p>
                   </blockquote>
                   <figcaption className="relative mt-8 flex flex-wrap items-end justify-between gap-3 border-t border-hairline pt-5">

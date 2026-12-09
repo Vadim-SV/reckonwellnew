@@ -6,21 +6,9 @@ import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/motion/Reveal";
 
 export const partnerOpportunities = [
-  {
-    icon: Users,
-    title: "Refer clients",
-    text: "Introduce businesses that need accounting, bookkeeping, compliance or ongoing financial support. Reckonwell manages the agreed onboarding and service delivery.",
-  },
-  {
-    icon: Layers,
-    title: "Extend your capacity",
-    text: "Explore outsourced bookkeeping, payroll, accounts preparation and finance operations support for your existing clients.",
-  },
-  {
-    icon: Handshake,
-    title: "Build long-term relationships",
-    text: "Work with a professional accounting partner while agreeing responsibilities and client communication arrangements from the beginning.",
-  },
+  { icon: Users, title: "Refer clients", text: "Introduce a business. We agree the scope, onboard and deliver." },
+  { icon: Layers, title: "Extend your capacity", text: "Outsourced bookkeeping, payroll and accounts support for your clients." },
+  { icon: Handshake, title: "Build long-term relationships", text: "Responsibilities and client communication agreed from the start." },
 ];
 
 const flow = [
@@ -44,10 +32,7 @@ export function PartnerProgrammeSection() {
               Whether you&apos;re looking to refer a client or extend your own practice&apos;s capabilities, Reckonwell offers
               flexible accounting and finance support for businesses.
             </p>
-            <p className="mt-4 leading-relaxed text-cream/70">
-              For accountancy practices, independent accountants, tax advisers, bookkeepers, business consultants, company
-              formation providers and other trusted professional advisers.
-            </p>
+
           </Reveal>
 
           {/* Connected visual: partner → Reckonwell → client */}
@@ -88,10 +73,9 @@ export function PartnerProgrammeSection() {
 
         <Reveal className="mt-10 rounded-card border border-cream/15 p-6 text-sm leading-relaxed text-cream/75">
           <p>
-            <span className="font-medium text-cream">Referral commission:</span> 10% of the net monthly fee we invoice a
-            referred client, paid monthly for as long as they remain a client, subject to the programme terms. Outsourcing,
-            subcontracting and white-label arrangements are agreed separately for each practice. Regulated professionals
-            should consider their own ethical and disclosure obligations when receiving referral fees.
+            <span className="font-medium text-cream">Referral commission:</span> 10% of the net monthly fee, paid monthly while the
+            client remains, subject to programme terms and your own professional disclosure obligations. Outsourcing arrangements
+            are agreed separately.
           </p>
         </Reveal>
 
